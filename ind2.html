@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spice Villa | Premium Restaurant</title>
+<meta name="description" content="Spice Villa – premium restaurant menu catalogue" />
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#f97316;
+  --secondary:#ef4444;
+  --dark:#020617;
+  --dark-soft:#0f172a;
+  --light:#f9fafb;
+  --muted:#94a3b8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:var(--dark-soft);color:var(--light);overflow-x:hidden}
+html{scroll-behavior:smooth}
+
+/* HOME */
+.home{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(2,6,23,.65),rgba(2,6,23,.65)),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');background-size:cover;background-position:center;animation:fadeIn 1.2s ease}
+.home h1{font-size:3.4rem;font-weight:700;letter-spacing:2px}
+.home span{color:var(--primary)}
+.home p{margin-top:14px;color:#e5e7eb;font-size:1.1rem}
+.home button{margin-top:34px;padding:14px 46px;border:none;border-radius:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.35s}
+.home button:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+
+/* MENU */
+.menu-page{display:none;animation:slideUp 1s ease}
+header{padding:28px 20px;text-align:center;background:linear-gradient(135deg,var(--dark),#020617cc)}
+header h2{font-size:2.3rem}
+header p{color:var(--muted);margin-top:6px}
+nav{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+nav button{padding:8px 20px;border-radius:24px;border:1px solid var(--primary);background:transparent;color:#fff;font-weight:500;cursor:pointer;transition:.3s}
+nav button:hover,nav button.active{background:var(--primary)}
+
+.container{max-width:1200px;margin:auto;padding:50px 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+
+.card{background:linear-gradient(180deg,#020617,#020617f2);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:.4s;opacity:0;transform:translateY(40px)}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-10px)}
+.card img{width:100%;height:190px;object-fit:cover}
+.info{padding:18px}
+.info h3{font-size:1.1rem;font-weight:600}
+.info p{font-size:.9rem;color:var(--muted);margin:6px 0}
+.price{font-size:1.1rem;font-weight:600;color:var(--primary)}
+
+.order-btn{margin-top:12px;padding:8px 18px;border:none;border-radius:20px;background:var(--primary);color:#fff;font-size:.85rem;cursor:pointer;transition:.3s}
+.order-btn:hover{background:var(--secondary)}
+
+.back-home{padding:12px 32px;border-radius:30px;border:1px solid var(--primary);background:transparent;color:#fff;cursor:pointer;font-weight:500;transition:.3s}
+.back-home:hover{background:var(--primary)}
+
+/* FLOATING CART */
+.cart{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  padding:14px 18px;
+  border-radius:30px;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+  display:none
+}
+
+footer{background:#020617;padding:24px;text-align:center;color:var(--muted)}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<section class="home" id="home">
+  <div>
+    <h1>Spice <span>Villa</span></h1>
+    <p>Premium South Indian & Chinese Dining</p>
+    <button onclick="goMenu()">Explore Menu</button>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-page" id="menuPage">
+
+<header>
+  <h2>Our Menu</h2>
+  <p>Crafted with passion & premium ingredients</p>
+  <nav>
+    <button class="active" onclick="filterMenu('all',this)">All</button>
+    <button onclick="filterMenu('veg',this)">Veg</button>
+    <button onclick="filterMenu('nonveg',this)">Non-Veg</button>
+    <button onclick="filterMenu('drinks',this)">Drinks</button>
+  </nav>
+  
+</header>
+
+<div class="container">
+<div class="grid">
+
+<div class="card veg">
+<img src="https://images.unsplash.com/photo-1604908177522-432b3c4c6c3c" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Veg</span></div></div>
+
+<div class="card nonveg">
+<img src="https://images.unsplash.com/photo-1633945274405-2c0b4f3ec6e9" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Non-Veg</span></div></div>
+
+<div class="card nonveg">
+<img src="https://images.unsplash.com/photo-1605475128023-5b8e5b7f4c54" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Non-Veg</span></div></div>
+
+<div class="card veg">
+<img src="https://images.unsplash.com/photo-1600628422019-42c8d9b27c0c" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Veg</span></div></div>
+
+<div class="card veg">
+<img src="https://images.unsplash.com/photo-1628294895950-9805252327bc" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Veg</span></div></div>
+
+<div class="card nonveg">
+<img src="https://images.unsplash.com/photo-1617196034796-73fbdcf4c5e3" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Non-Veg</span></div></div>
+
+<div class="card veg">
+<img src="https://images.unsplash.com/photo-1625944528494-74c6fa7c9c3b" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Veg</span></div></div>
+
+<div class="card nonveg">
+<img src="https://images.unsplash.com/photo-1627308595186-e1a1c2a9d8ae" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Non-Veg</span></div></div>
+
+<div class="card drinks">
+<img src="https://images.unsplash.com/photo-1558640479-824a1d3f9d2d" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Drink</span></div></div>
+
+<div class="card drinks">
+<img src="https://images.unsplash.com/photo-1505253216365-7a4c53b6e4b4" />
+<div class="info">$1<button class="order-btn" onclick="addToCart(this)">Add to Order</button></div><span class="tag">Drink</span></div></div>
+
+</div>
+</div>
+</div>
+
+<div style="text-align:center;margin:50px 0 20px">
+  <button class="back-home" onclick="goHome()">← Back to Home</button>
+</div>
+
+<footer>
+© 2026 Spice Villa • Premium Dining Experience
+</footer>
+
+<div class="cart" id="cart" onclick="placeOrder()">🛒 Order (0)</div>
+</section>
+
+<script>
+let cartCount = 0
+
+function goMenu(){
+  document.getElementById('home').style.display='none'
+  document.getElementById('menuPage').style.display='block'
+  window.scrollTo(0,0)
+  revealCards()
+}
+
+function goHome(){
+  document.getElementById('menuPage').style.display='none'
+  document.getElementById('home').style.display='flex'
+  document.getElementById('cart').style.display='none'
+  cartCount=0
+  document.getElementById('cart').innerText='🛒 Order (0)'
+}
+
+function filterMenu(type,btn){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))
+  btn.classList.add('active')
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.display=(type==='all'||card.classList.contains(type))?'block':'none'
+  })
+  revealCards()
+}
+
+function revealCards(){
+  document.querySelectorAll('.card').forEach((card,i)=>{
+    setTimeout(()=>card.classList.add('show'),i*80)
+  })
+}
+
+function addToCart(btn){
+  cartCount++
+  const cart=document.getElementById('cart')
+  cart.style.display='block'
+  cart.innerText=`🛒 Order (${cartCount})`
+}
+
+function placeOrder(){
+  const msg=`Hello Spice Villa, I want to place an order. Total items: ${cartCount}`
+  window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`,'_blank')
+}
+</script>
+
+</body>
+</html>
